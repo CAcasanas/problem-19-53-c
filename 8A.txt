@@ -1,0 +1,4 @@
+Ahmet Yilmaz 75.5
+Zeynep Kaya 90.0
+Mehmet Demir 60.0
+Elif Celik 85.0
