@@ -27,8 +27,10 @@ int main(void) {
     int adet = 0;
 
     /* Bize not toplamını ve öğrenci sayısını veren fonksiyonu çağırıyoruz*/
-    if (!dosya_oku_topla("8A.txt", &toplam, &adet) ||
-        !dosya_oku_topla("8B.txt", &toplam, &adet)) {
+    if (!dosya_oku_topla("8A.txt", &toplam, &adet)){
+        return 1;
+    }
+    if (!dosya_oku_topla("8B.txt", &toplam, &adet)) {
         return 1;
     }
 
@@ -54,14 +56,17 @@ int main(void) {
         return 1;
     }
 
-    fprintf(yaz, "Ortalama: %.2lf\n\n", ortalama); /* Ortalamayı dosyaya yazdırıyoruz */
+    fprintf(yaz, "Ortalama: %.2f\n\n", ortalama); /* Ortalamayı dosyaya yazdırıyoruz */
 
 
     /* Oluşturulan dosyaya ortalamanın üzerinde notu olan öğrencilerin bilgilerini
        kaydedecek fonksiyonu çağırıyoruz */
 
-    if (!iyileri_yaz("8A.txt", yaz, ortalama) ||
-        !iyileri_yaz("8B.txt", yaz, ortalama)) {
+    if (!iyileri_yaz("8A.txt", yaz, ortalama)){
+        fclose(yaz);
+        return 1;
+    }
+     if (!iyileri_yaz("8B.txt", yaz, ortalama)) {
         fclose(yaz);
         return 1;
     }
@@ -115,7 +120,7 @@ int iyileri_yaz(const char *dosya_adi, FILE *yaz, double ortalama) {
 
     while (fscanf(fp, "%63s %63s %lf", ptr->ad, ptr->soyad, &ptr->puan) == 3) {
         if (ptr->puan > ortalama) {
-            fprintf(yaz, "%s %s %.2lf\n", ptr->ad, ptr->soyad, ptr->puan);
+            fprintf(yaz, "%s %s %.2f\n", ptr->ad, ptr->soyad, ptr->puan);
         }
     }
 
